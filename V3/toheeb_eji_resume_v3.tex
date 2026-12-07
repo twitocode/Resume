@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.55in, top=0.38in, bottom=0.38in]{geometry}
+\usepackage{mathptmx}          % Times-style font
+\usepackage[T1]{fontenc}
+
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue]{hyperref}
+
+\usepackage[utf8]{inputenc}
+\usepackage{caladea}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\raggedright
+
+% Section headings: bold caps with a rule underneath
+\titleformat{\section}{\bfseries\large}{}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+% Bullet lists matching the original indentation
+\setlist[itemize]{
+  label=\textbullet,
+  leftmargin=0.45in,
+  labelwidth=0.1in,
+  labelsep=0.11in,
+  align=left,
+  itemsep=1pt,
+  topsep=1.5pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% Underlined, blue link
+\newcommand{\link}[2]{\href{#1}{\underline{#2}}}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\begin{center}
+  {\LARGE \textbf{Toheeb Eji}}\\[3pt]
+  (647) 207-6299 $|$ toheebeji@gmail.com $|$
+  \link{https://linkedin.com/in/toheebeji}{LinkedIn} $|$
+  \link{https://github.com/twitocode}{GitHub} $|$
+  \link{https://toheebeji.com}{Portfolio}
+\end{center}
+\vspace{-8pt}
+
+% ---------- EDUCATION ----------
+\section{EDUCATION}
+\textbf{McMaster University} $|$ Hamilton, ON \hfill \textbf{Sep. 2025 - Expected Apr. 2029}\\
+\textbf{\textit{B.A.Sc. in Computer Science, Minor in Statistics - 3.78 GPA}}
+% Uncomment and fill in your actual completed/in-progress courses:
+\\\textit{Relevant Coursework: Data Structures \& Algorithms, Computer Architecture, Discrete Mathematics, Linear Algebra, Probability \& Statistics}
+
+% ---------- EXPERIENCE ----------
+\section{EXPERIENCE}
+\textbf{Software Developer} $|$ \textbf{Google Developer Group} (\textit{Sentinel})
+\hfill \link{https://github.com/DSC-McMaster-U/sentinel}{GitHub}\quad\textbf{Sep. 2026 - Present}
+\begin{itemize}
+  \item Built the standalone \textbf{MCP} server for Sentinel in \textbf{Python} with a lifespan-managed \textbf{GitHub API} adapter and injectable HTTP transport for deterministic offline testing.
+  \item Implemented MCP tools for agentic PR security reviews (\textbf{Pydantic} schema normalization and \texttt{ToolError} handling), validated with \textbf{pytest} unit tests.
+\end{itemize}
+
+\vspace{4pt}
+\textbf{Web Developer} $|$ \textbf{McMaster Computer Science Society (CSS)}
+\hfill \textbf{Sep. 2026 - Present}
+\begin{itemize}
+  \item Developed and maintained the society's public web platform in \textbf{Next.js}, \textbf{React}, and \textbf{TypeScript}, refactoring core UI components and data schemas for maintainability and extensibility.
+  \item Improved cross-browser consistency and responsive mobile layouts in \textbf{Tailwind CSS}, while standardizing code formatting and repository tooling across team pull requests.
+\end{itemize}
+
+% ---------- PROJECTS ----------
+\section{PROJECTS}
+\textbf{Sift} $|$ \textit{Go, React, TypeScript, SQLite}
+\hfill \link{https://github.com/twitocode/sift}{GitHub}\quad\textbf{Jul. 2026 - Aug. 2026}
+\begin{itemize}
+  \item Built a search engine in \textbf{Go} crawling 500k pages in $\sim$30 min (256 spiders) and indexing in $\sim$3 min; cut a 20k-URL crawl by $\sim$70\% ($\sim$7 to $\sim$2 min) via a cooldown \textbf{min-heap} frontier and \textbf{DNS negative cache}.
+  \item Scaled indexing to 500k pages and cut indexer RAM from 7 GB to 2 GB by replacing full-table loads with batched parallel workers and  \textbf{optimizing Go struct alignment and field sizes.}
+  \item Eliminated duplicate URLs and near-duplicate HTML pages from scratch using a custom \textbf{bitset Bloom filter} (\textbf{xxh3} double hashing) and asynchronous \textbf{SimHash fingerprinting}  with \textbf{union-find clustering}.
+  \item Built a \textbf{memory-mapped} binary inverted index and a \textbf{Top-K min-heap} \textbf{BM25} ranker with Snowball stemming and token-coverage scoring.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Serene} $|$ \textit{React, Next.js, TypeScript, Tailwind CSS, C\#, ASP.NET Core, PostgreSQL}
+\hfill \link{https://github.com/twitocode/serene}{GitHub}\quad\textbf{Jul. 2025 - Jan. 2026}
+\begin{itemize}
+  \item Built and deployed a full-stack mental health platform for McMaster students using \textbf{Next.js}, \textbf{ASP.NET Core}, \textbf{Entity Framework Core}, and \textbf{PostgreSQL} on \textbf{Vercel} and \textbf{Railway}.
+  \item Personalized resource recommendations via a custom \textbf{RAG pipeline} over \textbf{pgvector} using cached \textbf{Qwen3} embeddings on \textbf{OpenRouter}, and automated daily prompts with \textbf{Google Gemini} and Quartz.NET.
+  \item Automated build and regression checks with \textbf{GitHub Actions CI pipelines} running \textbf{xUnit} backend tests, \textbf{React Testing Library} unit tests, and \textbf{Playwright} E2E flows with MSW mocking.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Waypoint} (\textbf{DeltaHacks 12}) $|$ \textit{TypeScript, React, Tailwind CSS, Mapbox GL JS, Docker}
+\hfill \link{https://github.com/twitocode/deltahacks-2026}{GitHub}\quad\textbf{Jan. 2026}
+\begin{itemize}
+  \item Built the \textbf{React}, \textbf{TypeScript}, and \textbf{Mapbox GL JS} 3D visualization client with \textbf{TanStack Query} to render predictive search-and-rescue probability heatmaps and 12-hour forecast intervals in real time.
+  \item Defined the frontend--backend API contract for time-stepped heatmap payloads, built interactive map tooltips and loading states, and containerized the \textbf{FastAPI} backend with \textbf{Docker} for \textbf{Google Cloud Run}.
+\end{itemize}
+
+% ---------- TECHNICAL SKILLS ----------
+\section{TECHNICAL SKILLS}
+\textbf{Languages:} Go, C\#, TypeScript, JavaScript, Python, SQL, HTML/CSS, Java\\
+\textbf{Frameworks:} React, Next.js, ASP.NET Core, EF Core, FastAPI, Tailwind CSS\\
+\textbf{Libraries:} MCP, Pydantic, pgvector, Playwright, xUnit, pytest, Zod, Zustand, shadcn/ui, Mapbox GL JS\\
+\textbf{Developer Tools:} Git, GitHub Actions, Docker, PostgreSQL, SQLite, Google Cloud Run, Vercel, Railway
+
+\end{document}

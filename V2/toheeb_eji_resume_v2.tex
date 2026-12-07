@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.58in, top=0.4in, bottom=0.4in]{geometry}
+\usepackage{mathptmx}          % Times-style font
+\usepackage[T1]{fontenc}
+
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue]{hyperref}
+
+\usepackage[utf8]{inputenc}
+\usepackage{caladea}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\raggedright
+
+% Section headings: bold caps with a rule underneath
+\titleformat{\section}{\bfseries\large}{}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+% Bullet lists matching the original indentation
+\setlist[itemize]{
+  label=\textbullet,
+  leftmargin=0.49in,
+  labelwidth=0.1in,
+  labelsep=0.12in,
+  align=left,
+  itemsep=1.5pt,
+  topsep=2pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% Underlined, blue link
+\newcommand{\link}[2]{\href{#1}{\underline{#2}}}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\begin{center}
+  {\LARGE \textbf{Toheeb Eji}}\\[3pt]
+  (647) 207-6299 $|$ toheebeji@gmail.com $|$
+  \link{https://linkedin.com/in/toheebeji}{LinkedIn} $|$
+  \link{https://github.com/twitocode}{GitHub} $|$
+  \link{https://toheebeji.com}{Portfolio}
+\end{center}
+\vspace{-8pt}
+
+% ---------- EDUCATION ----------
+\section{EDUCATION}
+\textbf{McMaster University} $|$ Hamilton, ON \hfill \textbf{Sep. 2025 - Expected Apr. 2029}\\
+\textbf{\textit{B.S. in Computer Science, Minor in Statistics - 3.78 GPA}}
+% Uncomment and fill in your actual completed/in-progress courses:
+% \\\textit{Relevant Coursework: Data Structures \& Algorithms, Computer Architecture, Discrete Mathematics, Linear Algebra, Probability \& Statistics}
+
+% ---------- PROJECTS ----------
+\section{PROJECTS}
+\textbf{Sift} $|$ \textit{Go, React, TypeScript, SQLite}
+\hfill \link{https://github.com/twitocode/sift}{GitHub}\quad\textbf{Jul. 2026 - Aug. 2026}
+\begin{itemize}
+  \item Built a search engine in \textbf{Go} that crawls \textbf{500k pages} in $\sim$30 min (256 spiders) and indexes them in $\sim$3 min, using a \textbf{concurrent crawler} with hostname-based rate limiting and dynamic worker pools.
+  \item Cut a 20k-URL crawl from $\sim$7 min to $\sim$2 min (\textbf{$\sim$70\%}) by redesigning the \textbf{crawl frontier} with a ready-host queue, cooldown \textbf{min-heap}, and \textbf{DNS-failure negative cache}.
+  \item Scaled indexing to \textbf{500k pages} and cut indexer RAM from 7 GB to \textbf{2 GB} by replacing full-table loads with batched parallel workers and optimizing Go struct alignment and field sizes.
+  \item Eliminated duplicate URLs and near-duplicate HTML pages from scratch using a custom bitset \textbf{Bloom filter} (\textbf{xxh3} double hashing) and asynchronous \textbf{SimHash} fingerprinting with \textbf{union-find} clustering.
+  \item Built a \textbf{memory-mapped} binary \textbf{inverted index} (byte-offset term table + postings) and a \textbf{Top-K min-heap} \textbf{BM25} ranker with Snowball stemming and token-coverage scoring.
+\end{itemize}
+
+\vspace{5pt}
+\textbf{Serene} $|$ \textit{React, Next.js, TypeScript, Tailwind CSS, C\#, ASP.NET Core, PostgreSQL}
+\hfill \link{https://github.com/twitocode/serene}{GitHub}\quad\textbf{Jul. 2025 - Jan. 2026}
+\begin{itemize}
+  \item Built and deployed a full-stack mental health platform for McMaster students using \textbf{Next.js}, \textbf{ASP.NET Core}, \textbf{Entity Framework Core}, and \textbf{PostgreSQL} on \textbf{Vercel} and \textbf{Railway}.
+  \item Personalized resource recommendations by user demographics and needs by building a custom \textbf{RAG} pipeline over \textbf{pgvector} with \textbf{OpenAI embeddings}.
+  \item Automated context-aware daily prompt generation and delivery by integrating \textbf{Google Gemini} and scheduling background jobs with \textbf{Quartz.NET}.
+  \item Automated build and regression checks with \textbf{GitHub Actions} CI pipelines running \textbf{xUnit} backend tests, \textbf{React Testing Library} unit tests, and \textbf{Playwright} E2E flows with MSW mocking.
+\end{itemize}
+
+% ---------- HACKATHONS ----------
+\section{HACKATHONS}
+\textbf{Waypoint} (\textbf{DeltaHacks 12}) $|$ \textit{TypeScript, React, Tailwind CSS, Mapbox GL JS, Docker}
+\hfill \link{https://github.com/twitocode/deltahacks-2026}{GitHub}\quad\textbf{Jan. 2026}
+\begin{itemize}
+  \item Built the \textbf{React}, \textbf{TypeScript}, and \textbf{Mapbox GL JS} 3D visualization client with \textbf{TanStack Query} to render predictive search-and-rescue probability heatmaps and 12-hour forecast intervals in real time.
+  \item Defined the frontend--backend API contract for time-stepped heatmap payloads, built interactive map tooltips and loading states, and containerized the \textbf{FastAPI} backend with \textbf{Docker} for \textbf{Google Cloud Run}.
+\end{itemize}
+
+\vspace{5pt}
+\textbf{StudyFlow} (\textbf{RythmHacks 2025}) $|$ \textit{React Native, TypeScript, FastAPI, Groq, LangChain}
+\hfill \link{https://github.com/twitocode/rythmhacks2025}{GitHub}\quad\textbf{Oct. 2025}
+\begin{itemize}
+  \item Winner of the \textbf{Best Venture Track Award}.
+  \item Turned doom-scrolling into active-recall study breaks with a \textbf{React Native (Expo)} app and \textbf{FastAPI} backend using \textbf{Groq LLMs} and \textbf{LangChain} to turn PDFs into flashcards and quizzes.
+\end{itemize}
+
+% ---------- TECHNICAL SKILLS ----------
+\section{TECHNICAL SKILLS}
+\textbf{Languages:} Go, C\#, TypeScript, JavaScript, Python, SQL, HTML/CSS\\
+\textbf{Frameworks:} React, Next.js, React Native, ASP.NET Core, EF Core, FastAPI, Tailwind CSS, LangChain\\
+\textbf{Libraries:} TanStack Query, Zod, Zustand, shadcn/ui, Mapbox GL JS, pgvector, Playwright, xUnit\\
+\textbf{Developer Tools:} Git, GitHub Actions, Docker, PostgreSQL, SQLite, Google Cloud Run, Vercel, Railway
+
+\end{document}
